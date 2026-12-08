@@ -5,9 +5,13 @@ const submit = document.getElementById('preview-button');
 const nameField = form.elements.full_name;
 const phone = form.elements.phone;
 const messenger = form.elements.messenger;
+const question = form.elements.question;
+const emailLink = document.getElementById('email-link');
+const subject = 'Вопрос о льготе или выплате';
 
 function validate() {
   nameField.setCustomValidity(nameField.value.trim() ? '' : 'Введите ФИО.');
+  question.setCustomValidity(question.value.trim() ? '' : 'Введите вопрос о льготе или выплате.');
   const number = phone.value.trim();
   const digits = number.replace(/\D/g, '');
   let message = '';
@@ -26,7 +30,7 @@ function fitLetter() {
 
 function preparePreview() {
   const letter = frame.contentDocument;
-  if (!letter?.querySelector('[data-field="full_name"]')) return;
+  if (!letter?.querySelector('[data-field="question"]')) return;
   submit.disabled = false;
   new ResizeObserver(fitLetter).observe(letter.body);
 }
@@ -39,11 +43,16 @@ form.addEventListener('submit', event => {
   validate();
   if (!form.reportValidity() || submit.disabled) return;
   const letter = frame.contentDocument;
+  const lines = [];
   for (const cell of letter.querySelectorAll('[data-field]')) {
     const value = form.elements.namedItem(cell.dataset.field).value.trim();
     cell.textContent = value;
-    cell.closest('tr').hidden = !value;
+    const row = cell.closest('tr');
+    row.hidden = !value;
+    if (value) lines.push(row.querySelector('th').textContent + ': ' + value);
   }
+  const body = lines.join('\n\n').replace(/\r?\n/g, '\r\n');
+  emailLink.href = 'mailto:info@glavnabor.ru?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   form.hidden = true;
   preview.hidden = false;
   fitLetter();

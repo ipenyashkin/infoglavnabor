@@ -31,10 +31,14 @@
         <label for="messenger">Мессенджер <span aria-hidden="true">*</span></label>
         <input id="messenger" name="messenger" maxlength="150" placeholder="@ivanov" aria-describedby="required-note" autocapitalize="off" spellcheck="false">
       </div>
+      <div class="field">
+        <label for="question">Ваш вопрос о льготе или выплате <span aria-hidden="true">*</span></label>
+        <textarea id="question" name="question" rows="4" maxlength="3000" placeholder="Например, как оформить льготу на оплату коммунальных услуг?" required></textarea>
+      </div>
       <div class="actions">
         <button id="preview-button" type="submit" disabled>Посмотреть письмо</button>
-        <p id="required-note">* Укажите ФИО и хотя бы один способ связи.</p>
-        <p>Введённые данные видны только в этом браузере.</p>
+        <p id="required-note">* Укажите ФИО, вопрос и хотя бы один способ связи.</p>
+        <p>Проверьте письмо перед отправкой на info@glavnabor.ru.</p>
         <noscript><p>Для предпросмотра письма включите JavaScript.</p></noscript>
       </div>
     </form>
@@ -42,6 +46,10 @@
     <section class="preview" id="preview" aria-labelledby="preview-title" hidden>
       <h1 id="preview-title" tabindex="-1">Предпросмотр письма</h1>
       <iframe id="letter-frame" title="Письмо с данными формы" src="email.html" sandbox="allow-same-origin"></iframe>
+      <div class="delivery">
+        <a id="email-link" href="mailto:info@glavnabor.ru">Открыть в почтовом приложении</a>
+        <p>Письмо с вопросом и контактами откроется в вашей почте. Проверьте его и нажмите «Отправить».</p>
+      </div>
       <button id="edit-button" type="button">Вернуться к форме</button>
     </section>
   </main>

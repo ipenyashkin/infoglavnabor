@@ -48,8 +48,8 @@ h1 {
 }
 .field + .field, .actions { margin-top: 18px; }
 label { display: block; margin-bottom: 8px; font-weight: 750; }
-input, button { font: inherit; }
-input {
+input, textarea, button { font: inherit; }
+input, textarea {
   width: 100%;
   min-height: 48px;
   border: 1px solid #d9ddcf;
@@ -58,8 +58,9 @@ input {
   color: inherit;
   background: transparent;
 }
-input::placeholder { color: #6a6f64; opacity: 1; }
-input:focus-visible { outline: 2px solid #555d4f; outline-offset: 2px; }
+textarea { display: block; resize: vertical; }
+input::placeholder, textarea::placeholder { color: #6a6f64; opacity: 1; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid #555d4f; outline-offset: 2px; }
 button {
   max-width: 100%;
   min-height: 46px;
@@ -86,4 +87,7 @@ button:disabled { opacity: .6; cursor: default; }
   font-size: clamp(1.75rem, 4vw, 2.25rem);
 }
 .preview iframe { display: block; width: 100%; border: 0; }
+.delivery { padding: 16px clamp(20px, 5vw, 32px) 0; }
+.delivery a { color: #38482e; font-weight: 750; }
+.delivery p { margin: 6px 0 0; }
 .preview button { margin: 16px clamp(20px, 5vw, 32px) 24px; }
