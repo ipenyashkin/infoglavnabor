@@ -62,10 +62,12 @@ input, textarea {
 }
 textarea {
   display: block;
-  min-height: calc(6em + 24px); /* Four lines plus padding and borders. */
   field-sizing: content;
   overflow-y: hidden;
   resize: none;
+}
+textarea:placeholder-shown {
+  field-sizing: fixed;
 }
 input::placeholder, textarea::placeholder { color: #6a6f64; opacity: 1; }
 input:focus-visible, textarea:focus-visible { outline: 2px solid #555d4f; outline-offset: 2px; }

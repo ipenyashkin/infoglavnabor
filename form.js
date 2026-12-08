@@ -17,6 +17,7 @@ if (!CSS.supports('field-sizing', 'content')) {
   function fitQuestion() {
     if (!question.clientWidth) return;
     question.style.height = 'auto';
+    if (!question.value) return;
     const borders = question.offsetHeight - question.clientHeight;
     question.style.height = (question.scrollHeight + borders) + 'px';
   }
