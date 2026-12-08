@@ -26,12 +26,14 @@ main {
   padding: clamp(20px, 5vw, 64px) clamp(12px, 4vw, 40px);
 }
 main:has(.preview:not([hidden])) { display: block; padding: 0; }
-.page-title {
-  max-width: 24ch;
+.page-intro {
+  margin-bottom: 24px;
   text-align: center;
   text-wrap: balance;
 }
-main:has(.preview:not([hidden])) .page-title { display: none; }
+.page-title { max-width: 24ch; margin: 0 auto 10px; }
+.page-intro p { max-width: 38rem; margin: 0 auto; color: #555d4f; }
+main:has(.preview:not([hidden])) .page-intro { display: none; }
 .card {
   width: min(100%, 38rem);
   min-width: 0;
