@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#f1f1e9">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; frame-src 'self'; connect-src https://zayavka.glavnabor.ru/benefits-question.php; base-uri 'none'; form-action 'none'">
   <title>Информация о доступных льготах и выплатах</title>
-  <link rel="stylesheet" href="form.css">
-  <script src="form.js" defer></script>
+  <link rel="stylesheet" href="form.css?v=2">
+  <script src="form.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -45,10 +45,12 @@
 
     <section class="preview" id="preview" aria-labelledby="preview-title" hidden>
       <h1 id="preview-title" tabindex="-1">Предпросмотр письма</h1>
-      <iframe id="letter-frame" title="Письмо с данными формы" src="email.html" sandbox="allow-same-origin"></iframe>
+      <iframe id="letter-frame" title="Письмо с данными формы" src="email.html?v=2" sandbox="allow-same-origin"></iframe>
       <div class="delivery">
-        <a id="email-link" href="mailto:info@glavnabor.ru">Открыть в почтовом приложении</a>
-        <p>Письмо с вопросом и контактами откроется в вашей почте. Проверьте его и нажмите «Отправить».</p>
+        <p id="delivery-note">Вопрос и указанные контакты будут отправлены на info@glavnabor.ru.</p>
+        <button id="send-button" type="button" aria-describedby="delivery-note">Отправить вопрос</button>
+        <p id="delivery-status" role="status" aria-live="polite"></p>
+        <a id="email-link" href="mailto:info@glavnabor.ru" hidden>Открыть письмо в своём почтовом приложении</a>
       </div>
       <button id="edit-button" type="button">Вернуться к форме</button>
     </section>

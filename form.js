@@ -8,6 +8,10 @@ const messenger = form.elements.messenger;
 const question = form.elements.question;
 const emailLink = document.getElementById('email-link');
 const subject = 'Вопрос о льготе или выплате';
+const sendButton = document.getElementById('send-button');
+const editButton = document.getElementById('edit-button');
+const deliveryStatus = document.getElementById('delivery-status');
+const deliveryNote = document.getElementById('delivery-note');
 
 function validate() {
   nameField.setCustomValidity(nameField.value.trim() ? '' : 'Введите ФИО.');
@@ -60,8 +64,57 @@ form.addEventListener('submit', event => {
 });
 form.noValidate = true;
 
-document.getElementById('edit-button').addEventListener('click', () => {
+editButton.addEventListener('click', () => {
   preview.hidden = true;
   form.hidden = false;
+  deliveryStatus.textContent = '';
+  sendButton.hidden = false;
+  deliveryNote.hidden = false;
+  emailLink.hidden = true;
+  editButton.textContent = 'Вернуться к форме';
   nameField.focus();
+});
+
+sendButton.addEventListener('click', async () => {
+  if (sendButton.disabled || sendButton.hidden) return;
+  sendButton.disabled = true;
+  editButton.disabled = true;
+  emailLink.hidden = true;
+  deliveryStatus.textContent = 'Отправляем вопрос…';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch('https://zayavka.glavnabor.ru/benefits-question.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      referrer: 'https://ipenyashkin.github.io/infoglavnabor/',
+      referrerPolicy: 'unsafe-url',
+      credentials: 'omit',
+      signal: controller.signal,
+      body: JSON.stringify(Object.fromEntries(new FormData(form))),
+    });
+    if (response.status === 429) {
+      deliveryStatus.textContent = 'Слишком много обращений. Попробуйте позже или отправьте письмо из своей почты.';
+      emailLink.hidden = false;
+      return;
+    }
+    const result = await response.json();
+    if (response.status === 422 && typeof result.message === 'string') {
+      deliveryStatus.textContent = result.message + ' Вернитесь к форме, чтобы исправить данные.';
+      return;
+    }
+    if (response.status !== 202 || result.success !== true) throw new Error('Unconfirmed');
+    deliveryStatus.textContent = 'Вопрос принят к отправке на info@glavnabor.ru.';
+    deliveryNote.hidden = true;
+    sendButton.hidden = true;
+    form.reset();
+    editButton.textContent = 'Задать ещё один вопрос';
+  } catch {
+    deliveryStatus.textContent = 'Не удалось подтвердить отправку. Ваш вопрос сохранён на экране. Можно повторить попытку или отправить письмо из своей почты.';
+    emailLink.hidden = false;
+  } finally {
+    clearTimeout(timeout);
+    sendButton.disabled = false;
+    editButton.disabled = false;
+  }
 });

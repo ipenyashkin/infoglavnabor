@@ -91,3 +91,4 @@ button:disabled { opacity: .6; cursor: default; }
 .delivery a { color: #38482e; font-weight: 750; }
 .delivery p { margin: 6px 0 0; }
 .preview button { margin: 16px clamp(20px, 5vw, 32px) 24px; }
+.delivery button { margin: 12px 0 0; }
