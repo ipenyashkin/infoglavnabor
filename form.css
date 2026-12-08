@@ -12,6 +12,8 @@
   background: #f1f1e9;
 }
 
+:root:has(#preview:not([hidden])) { background: transparent; }
+
 * { box-sizing: border-box; }
 body { margin: 0; }
 [hidden] { display: none !important; }
