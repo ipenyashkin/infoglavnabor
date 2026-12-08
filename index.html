@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f1f1e9">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Форма обратной связи</title>
+  <link rel="stylesheet" href="form.css">
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <main>
+    <form class="card" id="feedback" aria-labelledby="form-title">
+      <h1 id="form-title">Оставить заявку</h1>
+      <div class="field">
+        <label for="name">ФИО <span aria-hidden="true">*</span></label>
+        <input id="name" name="full_name" autocomplete="name" maxlength="120" placeholder="Иванов Иван Иванович" required>
+      </div>
+      <div class="field">
+        <label for="phone">Телефон <span aria-hidden="true">*</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="32" placeholder="+7 (___) ___-__-__" aria-describedby="required-note">
+      </div>
+      <div class="field">
+        <label for="region">Регион</label>
+        <input id="region" name="region" autocomplete="address-level1" maxlength="100" placeholder="Москва">
+      </div>
+      <div class="field">
+        <label for="messenger">Мессенджер <span aria-hidden="true">*</span></label>
+        <input id="messenger" name="messenger" maxlength="150" placeholder="@ivanov" aria-describedby="required-note" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="actions">
+        <button id="preview-button" type="submit" disabled>Посмотреть письмо</button>
+        <p id="required-note">* Укажите ФИО и хотя бы один способ связи.</p>
+        <p>Введённые данные видны только в этом браузере.</p>
+        <noscript><p>Для предпросмотра письма включите JavaScript.</p></noscript>
+      </div>
+    </form>
+
+    <section class="preview" id="preview" aria-labelledby="preview-title" hidden>
+      <h1 id="preview-title" tabindex="-1">Предпросмотр письма</h1>
+      <iframe id="letter-frame" title="Письмо с данными формы" src="email.html" sandbox="allow-same-origin"></iframe>
+      <button id="edit-button" type="button">Вернуться к форме</button>
+    </section>
+  </main>
+</body>
+</html>
