@@ -13,6 +13,22 @@ const editButton = document.getElementById('edit-button');
 const deliveryStatus = document.getElementById('delivery-status');
 const deliveryNote = document.getElementById('delivery-note');
 
+if (!CSS.supports('field-sizing', 'content')) {
+  function fitQuestion() {
+    if (!question.clientWidth) return;
+    question.style.height = 'auto';
+    const borders = question.offsetHeight - question.clientHeight;
+    question.style.height = (question.scrollHeight + borders) + 'px';
+  }
+
+  question.addEventListener('input', fitQuestion);
+  form.addEventListener('reset', () => requestAnimationFrame(fitQuestion));
+  editButton.addEventListener('click', () => requestAnimationFrame(fitQuestion));
+  window.addEventListener('resize', fitQuestion);
+  window.addEventListener('pageshow', fitQuestion);
+  document.fonts.ready.then(fitQuestion);
+}
+
 function validate() {
   nameField.setCustomValidity(nameField.value.trim() ? '' : 'Введите ФИО.');
   question.setCustomValidity(question.value.trim() ? '' : 'Введите вопрос о льготе или выплате.');
